@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الباحث القبطي</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(145deg, #f7edff, #e8d5fa);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+.header {
+    background: linear-gradient(135deg, #4b176f, #7025a0);
+    color: white;
+    padding: 55px 20px;
+    border-radius: 24px;
+    border-bottom: 5px solid #d6a64b;
+    box-shadow: 0 12px 30px #57247730;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 0 0 15px;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: #f5e6ff;
+}
+
+.search-area {
+    background: white;
+    margin-top: 35px;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #54207820;
+}
+
+input {
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #b88bd5;
+    border-radius: 13px;
+    font-size: 18px;
+    text-align: right;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7025a0;
+}
+
+button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 17px;
+    background: #64228e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4b176f;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #60327c;
+    font-size: 15px;
+}
+
+@media(max-width: 600px) {
+    h1 { font-size: 32px; }
+    .subtitle { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>الباحث القبطي</h1>
+        <div class="subtitle">
+            يساعدك في تلقي المعلومة الموثّقة ببساطة
+        </div>
+    </header>
+
+    <main class="search-area">
+        <input
+            type="text"
+            id="question"
+            placeholder="اكتب سؤالك هنا..."
+        >
+
+        <button onclick="search()">
+            بحث
+        </button>
+
+        <p id="message"></p>
+    </main>
+
+    <footer class="footer">
+        الباحث القبطي – المعرفة الموثّقة بالمصادر– إعداد القمص كاراس أفا مينا
+    </footer>
+
+</div>
+
+<script>
+function search() {
+    const question =
+        document.getElementById("question").value.trim();
+
+    const message =
+        document.getElementById("message");
+
+    if (!question) {
+        message.textContent = "من فضلك اكتب سؤالك أولاً";
+        return;
+    }
+
+    message.textContent =
+        "سيتم ربط محرك البحث في المرحلة التالية.";
+}
+</script>
+
+</body>
+</html>
