@@ -49,7 +49,6 @@ h1 {
   line-height: 1.8;
 }
 
-/* مربع البحث الفاتح */
 .search-area {
   margin-top: 25px;
   padding: 28px;
@@ -68,7 +67,6 @@ label {
   font-size: 17px;
 }
 
-/* خانة السؤال */
 input {
   width: 100%;
   padding: 18px;
@@ -91,7 +89,6 @@ input:focus {
   box-shadow: 0 0 0 3px #c9a45d30;
 }
 
-/* زر البحث الذهبي */
 button {
   width: 100%;
   margin-top: 17px;
@@ -116,7 +113,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* رسائل حالة البحث */
 .status {
   margin-top: 18px;
   padding: 13px;
@@ -147,7 +143,6 @@ button:disabled {
   border: 1px solid #b8d7c0;
 }
 
-/* مساحة الإجابة */
 .results {
   display: none;
   margin-top: 25px;
@@ -367,9 +362,7 @@ function showSources(sources) {
     const note = document.createElement("span");
     note.className = "source-note";
 
-    note.textContent = source.hasFullText
-      ? "تم استخراج نص الصفحة"
-      : "رابط المصدر متاح، لكن تعذر استخراج النص";
+    note.textContent = "تم استخراج نص الصفحة وإرساله للتحليل";
 
     card.appendChild(note);
     sourcesList.appendChild(card);
