@@ -49,12 +49,13 @@ h1 {
   line-height: 1.8;
 }
 
+/* مربع البحث الفاتح */
 .search-area {
   margin-top: 25px;
-  padding: 25px;
-  background: #2b1539;
-  color: #ffffff;
-  border: 1px solid #634075;
+  padding: 28px;
+  background: #f3ead8;
+  color: #302039;
+  border: 2px solid #d2b978;
   border-radius: 20px;
   box-shadow: 0 8px 25px #00000045;
 }
@@ -62,48 +63,52 @@ h1 {
 label {
   display: block;
   font-weight: bold;
-  margin-bottom: 12px;
-  color: #ffffff;
+  margin-bottom: 13px;
+  color: #482458;
+  font-size: 17px;
 }
 
+/* خانة السؤال */
 input {
   width: 100%;
-  padding: 17px;
-  border: 2px solid #79568e;
+  padding: 18px;
+  border: 2px solid #d5c9b4;
   border-radius: 12px;
   font-size: 18px;
   font-family: inherit;
   text-align: right;
   outline: none;
-  color: #ffffff;
-  background: #190e25;
+  color: #211927;
+  background: #ffffff;
 }
 
 input::placeholder {
-  color: #d1bfdc;
+  color: #77717b;
 }
 
 input:focus {
-  border-color: #d2b16e;
-  box-shadow: 0 0 0 3px #d2b16e22;
+  border-color: #a98543;
+  box-shadow: 0 0 0 3px #c9a45d30;
 }
 
+/* زر البحث الذهبي */
 button {
   width: 100%;
-  margin-top: 16px;
+  margin-top: 17px;
   padding: 16px;
-  background: #593071;
+  background: #aa843f;
   color: #ffffff;
-  border: 1px solid #9472a8;
+  border: 1px solid #89652d;
   border-radius: 12px;
   font-size: 19px;
   font-family: inherit;
+  font-weight: bold;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 button:hover {
-  background: #75458b;
+  background: #8c682e;
 }
 
 button:disabled {
@@ -111,6 +116,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* رسائل حالة البحث */
 .status {
   margin-top: 18px;
   padding: 13px;
@@ -118,31 +124,34 @@ button:disabled {
   line-height: 1.8;
   font-size: 15px;
   display: none;
-  color: #ffffff;
 }
 
 .status.info {
   display: block;
-  background: #40264f;
-  border: 1px solid #806495;
+  background: #e8e0f0;
+  color: #432653;
+  border: 1px solid #c8b5d8;
 }
 
 .status.error {
   display: block;
-  background: #57282b;
-  border: 1px solid #b56b6b;
+  background: #f9e3df;
+  color: #87251f;
+  border: 1px solid #e4b8b0;
 }
 
 .status.success {
   display: block;
-  background: #244a39;
-  border: 1px solid #6ba080;
+  background: #e3f0e5;
+  color: #245a35;
+  border: 1px solid #b8d7c0;
 }
 
+/* مساحة الإجابة */
 .results {
   display: none;
   margin-top: 25px;
-  padding: 25px;
+  padding: 27px;
   background: #2b1539;
   color: #ffffff;
   border: 1px solid #634075;
@@ -175,8 +184,8 @@ button:disabled {
   background: #3a2149;
   border: 1px solid #725487;
   border-right: 4px solid #c9a45d;
-  padding: 14px;
-  margin: 12px 0;
+  padding: 15px;
+  margin: 13px 0;
   border-radius: 10px;
   line-height: 1.8;
   color: #ffffff;
@@ -194,7 +203,7 @@ button:disabled {
 }
 
 .source-description {
-  margin-top: 7px;
+  margin-top: 8px;
   color: #ffffff;
   font-size: 14px;
 }
@@ -208,7 +217,7 @@ button:disabled {
 
 .footer {
   text-align: center;
-  margin: 25px 0;
+  margin: 27px 0;
   color: #ffffff;
   font-size: 14px;
   line-height: 1.9;
@@ -237,7 +246,7 @@ button:disabled {
 
   .search-area,
   .results {
-    padding: 18px;
+    padding: 19px;
   }
 
   .answer-text {
@@ -272,11 +281,17 @@ button:disabled {
       بحث
     </button>
 
-    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div
+      id="status"
+      class="status"
+      role="status"
+      aria-live="polite">
+    </div>
   </main>
 
   <section id="results" class="results" aria-live="polite">
     <h2>نتيجة البحث</h2>
+
     <div id="answer" class="answer-text"></div>
 
     <div id="sourcesArea" class="sources" hidden>
@@ -335,8 +350,10 @@ function showSources(sources) {
     link.href = source.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+
     link.textContent =
-      "[" + source.number + "] " + (source.title || "مصدر بدون عنوان");
+      "[" + source.number + "] " +
+      (source.title || "مصدر بدون عنوان");
 
     card.appendChild(link);
 
@@ -349,6 +366,7 @@ function showSources(sources) {
 
     const note = document.createElement("span");
     note.className = "source-note";
+
     note.textContent = source.hasFullText
       ? "تم استخراج نص الصفحة"
       : "رابط المصدر متاح، لكن تعذر استخراج النص";
