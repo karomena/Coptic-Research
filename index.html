@@ -4,147 +4,452 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="الباحث القبطي - بحث موثق في المعرفة والتراث القبطي الأرثوذكسي">
 <title>الباحث القبطي</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Tahoma, Arial, sans-serif;
-    background: linear-gradient(145deg, #f7edff, #e8d5fa);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(145deg, #100817, #1b0c29, #291039);
+  color: #ffffff;
+  padding: 28px 16px;
 }
 
 .container {
-    width: 100%;
-    max-width: 850px;
-    text-align: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto;
 }
 
 .header {
-    background: linear-gradient(135deg, #4b176f, #7025a0);
-    color: white;
-    padding: 55px 20px;
-    border-radius: 24px;
-    border-bottom: 5px solid #d6a64b;
-    box-shadow: 0 12px 30px #57247730;
+  text-align: center;
+  background: linear-gradient(135deg, #321044, #48175e);
+  padding: 42px 20px;
+  border-radius: 22px;
+  border: 1px solid #75458a;
+  border-bottom: 4px solid #c9a45d;
+  box-shadow: 0 12px 32px #00000055;
 }
 
 h1 {
-    font-size: 42px;
-    margin: 0 0 15px;
+  margin: 0 0 14px;
+  font-size: 38px;
+  color: #ffffff;
 }
 
 .subtitle {
-    font-size: 19px;
-    color: #f5e6ff;
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1.8;
 }
 
 .search-area {
-    background: white;
-    margin-top: 35px;
-    padding: 22px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px #54207820;
+  margin-top: 25px;
+  padding: 25px;
+  background: #2b1539;
+  color: #ffffff;
+  border: 1px solid #634075;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #00000045;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #ffffff;
 }
 
 input {
-    width: 100%;
-    padding: 20px;
-    border: 2px solid #b88bd5;
-    border-radius: 13px;
-    font-size: 18px;
-    text-align: right;
-    outline: none;
+  width: 100%;
+  padding: 17px;
+  border: 2px solid #79568e;
+  border-radius: 12px;
+  font-size: 18px;
+  font-family: inherit;
+  text-align: right;
+  outline: none;
+  color: #ffffff;
+  background: #190e25;
+}
+
+input::placeholder {
+  color: #d1bfdc;
 }
 
 input:focus {
-    border-color: #7025a0;
+  border-color: #d2b16e;
+  box-shadow: 0 0 0 3px #d2b16e22;
 }
 
 button {
-    margin-top: 18px;
-    width: 100%;
-    padding: 17px;
-    background: #64228e;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 20px;
-    cursor: pointer;
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px;
+  background: #593071;
+  color: #ffffff;
+  border: 1px solid #9472a8;
+  border-radius: 12px;
+  font-size: 19px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 button:hover {
-    background: #4b176f;
+  background: #75458b;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 10px;
+  line-height: 1.8;
+  font-size: 15px;
+  display: none;
+  color: #ffffff;
+}
+
+.status.info {
+  display: block;
+  background: #40264f;
+  border: 1px solid #806495;
+}
+
+.status.error {
+  display: block;
+  background: #57282b;
+  border: 1px solid #b56b6b;
+}
+
+.status.success {
+  display: block;
+  background: #244a39;
+  border: 1px solid #6ba080;
+}
+
+.results {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  background: #2b1539;
+  color: #ffffff;
+  border: 1px solid #634075;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #00000040;
+  text-align: right;
+}
+
+.results h2 {
+  color: #e5c582;
+  margin-top: 0;
+  font-size: 23px;
+}
+
+.answer-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 2;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.sources {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #60416e;
+}
+
+.source-card {
+  background: #3a2149;
+  border: 1px solid #725487;
+  border-right: 4px solid #c9a45d;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  line-height: 1.8;
+  color: #ffffff;
+}
+
+.source-card a {
+  color: #f0d28f;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.source-card a:hover {
+  text-decoration: underline;
+}
+
+.source-description {
+  margin-top: 7px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.source-note {
+  display: block;
+  margin-top: 7px;
+  color: #e0cee9;
+  font-size: 13px;
 }
 
 .footer {
-    margin-top: 30px;
-    color: #60327c;
-    font-size: 15px;
+  text-align: center;
+  margin: 25px 0;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-@media(max-width: 600px) {
-    h1 { font-size: 32px; }
-    .subtitle { font-size: 16px; }
+@media (max-width: 600px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .container {
+    margin: 12px auto;
+  }
+
+  .header {
+    padding: 32px 15px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .search-area,
+  .results {
+    padding: 18px;
+  }
+
+  .answer-text {
+    font-size: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <header class="header">
-        <h1>الباحث القبطي</h1>
-        <div class="subtitle">
-            يساعدك في تلقي المعلومة الموثّقة ببساطة
-        </div>
-    </header>
+  <header class="header">
+    <h1>الباحث القبطي</h1>
+    <div class="subtitle">
+      يساعدك في الوصول إلى المعرفة القبطية الموثّقة بالمصادر
+    </div>
+  </header>
 
-    <main class="search-area">
-        <input
-            type="text"
-            id="question"
-            placeholder="اكتب سؤالك هنا..."
-        >
+  <main class="search-area">
+    <label for="question">اكتب سؤالك البحثي</label>
 
-        <button onclick="search()">
-            بحث
-        </button>
+    <input
+      id="question"
+      type="text"
+      maxlength="500"
+      placeholder="مثال: ما هي أقدم المصادر التي تحدثت عن القديس مار مينا؟"
+      autocomplete="off"
+    >
 
-        <p id="message"></p>
-    </main>
+    <button id="searchButton" type="button">
+      بحث
+    </button>
 
-    <footer class="footer">
-        الباحث القبطي – المعرفة الموثّقة بالمصادر– إعداد القمص كاراس أفا مينا
-    </footer>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <section id="results" class="results" aria-live="polite">
+    <h2>نتيجة البحث</h2>
+    <div id="answer" class="answer-text"></div>
+
+    <div id="sourcesArea" class="sources" hidden>
+      <h2>المراجع والمصادر</h2>
+      <div id="sourcesList"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    الباحث القبطي – المعرفة الموثّقة بالمصادر
+    <br>
+    إعداد القمص كاراس أفا مينا
+  </footer>
 
 </div>
 
 <script>
-function search() {
-    const question =
-        document.getElementById("question").value.trim();
+const API_URL =
+  "https://coptic-research.maktaba3030.workers.dev/api/search";
 
-    const message =
-        document.getElementById("message");
+const questionInput = document.getElementById("question");
+const searchButton = document.getElementById("searchButton");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
+const answerBox = document.getElementById("answer");
+const sourcesArea = document.getElementById("sourcesArea");
+const sourcesList = document.getElementById("sourcesList");
 
-    if (!question) {
-        message.textContent = "من فضلك اكتب سؤالك أولاً";
-        return;
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
+}
+
+function clearResults() {
+  answerBox.textContent = "";
+  sourcesList.replaceChildren();
+  sourcesArea.hidden = true;
+  resultsBox.style.display = "none";
+}
+
+function showSources(sources) {
+  sourcesList.replaceChildren();
+
+  if (!Array.isArray(sources) || sources.length === 0) {
+    sourcesArea.hidden = true;
+    return;
+  }
+
+  sourcesArea.hidden = false;
+
+  sources.forEach(source => {
+    const card = document.createElement("div");
+    card.className = "source-card";
+
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent =
+      "[" + source.number + "] " + (source.title || "مصدر بدون عنوان");
+
+    card.appendChild(link);
+
+    if (source.description) {
+      const description = document.createElement("div");
+      description.className = "source-description";
+      description.textContent = source.description;
+      card.appendChild(description);
     }
 
-    message.textContent =
-        "سيتم ربط محرك البحث في المرحلة التالية.";
+    const note = document.createElement("span");
+    note.className = "source-note";
+    note.textContent = source.hasFullText
+      ? "تم استخراج نص الصفحة"
+      : "رابط المصدر متاح، لكن تعذر استخراج النص";
+
+    card.appendChild(note);
+    sourcesList.appendChild(card);
+  });
 }
+
+async function search() {
+  const question = questionInput.value.trim();
+
+  if (!question) {
+    showStatus("من فضلك اكتب السؤال أولًا.", "error");
+    questionInput.focus();
+    return;
+  }
+
+  if (question.length > 500) {
+    showStatus("السؤال طويل جدًا. اختصره قليلًا.", "error");
+    return;
+  }
+
+  searchButton.disabled = true;
+  searchButton.textContent = "جارٍ البحث...";
+  clearResults();
+
+  showStatus(
+    "جارٍ البحث في المصادر واستخراج النصوص ثم تحليلها. قد يستغرق ذلك بعض الوقت.",
+    "info"
+  );
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: question
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (
+      response.status === 402 ||
+      data.errorCode === "FIRECRAWL_CREDITS_EXHAUSTED"
+    ) {
+      showStatus(
+        data.error ||
+        "نفد رصيد Firecrawl المجاني. سيتوقف البحث حتى موعد تجديد الرصيد الشهري. لا تحتاج إلى دفع أي مبلغ.",
+        "error"
+      );
+      return;
+    }
+
+    if (!response.ok) {
+      showStatus(
+        data.error || "حدث خطأ أثناء تنفيذ البحث. حاول مرة أخرى.",
+        "error"
+      );
+      return;
+    }
+
+    if (!data.answer) {
+      showStatus(
+        data.error || "لم تصل إجابة من محرك البحث.",
+        "error"
+      );
+      return;
+    }
+
+    answerBox.textContent = data.answer;
+    showSources(data.sources);
+
+    resultsBox.style.display = "block";
+
+    showStatus(
+      "اكتمل البحث. راجع الإجابة والمصادر المرفقة.",
+      "success"
+    );
+
+  } catch (error) {
+    showStatus(
+      "تعذر الاتصال بمحرك البحث. تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+      "error"
+    );
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "بحث";
+  }
+}
+
+searchButton.addEventListener("click", search);
+
+questionInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    search();
+  }
+});
 </script>
 
 </body>
