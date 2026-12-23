@@ -293,6 +293,11 @@ button:disabled {
       <h2>المراجع والمصادر</h2>
       <div id="sourcesList"></div>
     </div>
+
+    <div id="moreArea" class="sources" hidden>
+      <h2>روابط أخرى للقراءة</h2>
+      <div id="moreList"></div>
+    </div>
   </section>
 
   <footer class="footer">
@@ -320,7 +325,25 @@ function showStatus(message, type) {
   statusBox.className = "status " + type;
 }
 
+function showMore(items) {
+  const list = document.getElementById("moreList");
+  list.replaceChildren();
+  (items || []).forEach(item => {
+    const card = document.createElement("div");
+    card.className = "source-card";
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.title;
+    card.appendChild(link);
+    list.appendChild(card);
+  });
+  document.getElementById("moreArea").hidden = !list.children.length;
+}
+
 function clearResults() {
+  showMore([]);
   answerBox.textContent = "";
   sourcesList.replaceChildren();
   sourcesArea.hidden = true;
@@ -435,6 +458,7 @@ async function search() {
 
     answerBox.textContent = data.answer;
     showSources(data.sources);
+    showMore(data.moreResults);
 
     resultsBox.style.display = "block";
 
